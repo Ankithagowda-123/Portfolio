@@ -1,0 +1,404 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Sri Gowri | Portfolio</title>
+
+    <style>
+      /* GLOBAL */
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial;
+      }
+
+      body {
+        background: linear-gradient(120deg, #0f2027, #203a43, #2c5364);
+        color: white;
+        scroll-behavior: smooth;
+      }
+
+      /* NAVBAR */
+
+      nav {
+        position: fixed;
+        width: 100%;
+        top: 0;
+        background: rgba(0, 0, 0, 0.6);
+        backdrop-filter: blur(10px);
+        padding: 15px;
+        text-align: center;
+        z-index: 100;
+      }
+
+      nav a {
+        color: white;
+        margin: 20px;
+        text-decoration: none;
+        font-size: 18px;
+        transition: 0.3s;
+      }
+
+      nav a:hover {
+        color: #00e5ff;
+      }
+
+      /* HERO */
+
+      .hero {
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+      }
+
+      .hero h1 {
+        font-size: 55px;
+        letter-spacing: 2px;
+      }
+
+      .hero p {
+        font-size: 22px;
+        margin-top: 15px;
+        color: #ddd;
+      }
+
+      /* RESUME BUTTON */
+
+      .resume-btn {
+        margin-top: 25px;
+        display: inline-block;
+        padding: 12px 28px;
+        background: #00e5ff;
+        color: black;
+        font-weight: bold;
+        text-decoration: none;
+        border-radius: 8px;
+        transition: 0.3s;
+      }
+
+      .resume-btn:hover {
+        background: white;
+        transform: scale(1.05);
+      }
+
+      /* SECTION */
+
+      section {
+        padding: 80px 10%;
+      }
+
+      /* GLASS CARD */
+
+      .card {
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 12px;
+        padding: 30px;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      }
+
+      /* SKILLS */
+
+      .skills {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+        margin-top: 20px;
+      }
+
+      .skill {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 15px;
+        border-radius: 8px;
+        transition: 0.3s;
+      }
+
+      .skill:hover {
+        transform: translateY(-5px);
+        background: #00adb5;
+      }
+
+      /* PROJECT GRID */
+
+      .projects {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 25px;
+        margin-top: 20px;
+      }
+
+      .project {
+        padding: 25px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.1);
+        cursor: pointer;
+        transition: 0.3s;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .project:hover {
+        transform: translateY(-10px) scale(1.05);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+      }
+
+      /* GLOW EFFECT */
+
+      .project::before {
+        content: "";
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(120deg, transparent, #00e5ff, transparent);
+        top: -100%;
+        left: 0;
+        transition: 0.5s;
+      }
+
+      .project:hover::before {
+        top: 100%;
+      }
+
+      /* CONTACT */
+
+      .contact a {
+        color: #00e5ff;
+        text-decoration: none;
+      }
+
+      .contact a:hover {
+        text-decoration: underline;
+      }
+
+      /* FOOTER */
+
+      footer {
+        text-align: center;
+        padding: 20px;
+        background: rgba(0, 0, 0, 0.5);
+        margin-top: 40px;
+      }
+
+      /* POPUP */
+
+      .popup {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.8);
+        display: none;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .popup-box {
+        background: white;
+        color: black;
+        padding: 30px;
+        border-radius: 10px;
+        width: 320px;
+        text-align: center;
+      }
+
+      .close {
+        cursor: pointer;
+        font-size: 20px;
+        float: right;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- NAVBAR -->
+
+    <nav>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <!-- HERO -->
+
+    <div class="hero">
+      <h1>Sri Gowri</h1>
+
+      <p id="typing"></p>
+
+      <a href="resume.pdf" download class="resume-btn">Download Resume</a>
+    </div>
+
+    <!-- ABOUT -->
+
+    <section id="about">
+      <div class="card">
+        <h2>About Me</h2>
+        <br />
+
+        <p>
+          Computer Science Engineer passionate about Artificial Intelligence,
+          Machine Learning, Data Science and Software Development. I enjoy
+          building intelligent systems and modern web applications.
+        </p>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+
+    <section id="skills">
+      <div class="card">
+        <h2>Technical Skills</h2>
+
+        <div class="skills">
+          <div class="skill">Python</div>
+          <div class="skill">Machine Learning</div>
+          <div class="skill">HTML</div>
+          <div class="skill">CSS</div>
+          <div class="skill">JavaScript</div>
+          <div class="skill">Data Science</div>
+          <div class="skill">NLP</div>
+          <div class="skill">Streamlit</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+
+    <section id="projects">
+      <div class="card">
+        <h2>Projects</h2>
+
+        <div class="projects">
+          <div
+            class="project"
+            onclick="
+              openPopup(
+                'Student Score Predictor',
+                'ML model using Python and Streamlit to predict student marks.',
+              )
+            "
+          >
+            <h3>Student Score Predictor</h3>
+            <p>Machine Learning Project</p>
+          </div>
+
+          <div
+            class="project"
+            onclick="
+              openPopup(
+                'Trash Go',
+                'Smart garbage disposal booking web application.',
+              )
+            "
+          >
+            <h3>Trash Go</h3>
+            <p>Waste Management App</p>
+          </div>
+
+          <div
+            class="project"
+            onclick="
+              openPopup(
+                'Commune Connect',
+                'Platform to connect professionals within communities.',
+              )
+            "
+          >
+            <h3>Commune Connect</h3>
+            <p>Community Networking</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+
+    <section id="contact">
+      <div class="card contact">
+        <h2>Contact</h2>
+        <br />
+
+        <p>
+          Email:
+          <a href="mailto:ssrigowri81@gmail.com">ssrigowri81@gmail.com</a>
+        </p>
+
+        <br />
+
+        <p>
+          GitHub:
+          <a href="https://github.com/Ankithagowda-123" target="_blank">
+            github.com/Ankithagowda-123
+          </a>
+        </p>
+
+        <br />
+
+        <p>
+          LinkedIn:
+          <a
+            href="https://www.linkedin.com/in/sri-gowri-k-h-ankitha-b4b55a280"
+            target="_blank"
+          >
+            View LinkedIn Profile
+          </a>
+        </p>
+      </div>
+    </section>
+
+    <footer>
+      <p>© 2026 Sri Gowri | Computer Science Engineer</p>
+    </footer>
+
+    <!-- POPUP -->
+
+    <div class="popup" id="popup">
+      <div class="popup-box">
+        <span class="close" onclick="closePopup()">✖</span>
+
+        <h3 id="popup-title"></h3>
+        <br />
+        <p id="popup-text"></p>
+      </div>
+    </div>
+
+    <script>
+      /* POPUP */
+
+      function openPopup(title, text) {
+        document.getElementById("popup").style.display = "flex";
+        document.getElementById("popup-title").innerText = title;
+        document.getElementById("popup-text").innerText = text;
+      }
+
+      function closePopup() {
+        document.getElementById("popup").style.display = "none";
+      }
+
+      /* TYPING EFFECT */
+
+      const text =
+        "Computer Science Engineer | Python Developer | AI Enthusiast";
+
+      let i = 0;
+
+      function typing() {
+        if (i < text.length) {
+          document.getElementById("typing").innerHTML += text.charAt(i);
+
+          i++;
+
+          setTimeout(typing, 50);
+        }
+      }
+
+      typing();
+    </script>
+  </body>
+</html>
